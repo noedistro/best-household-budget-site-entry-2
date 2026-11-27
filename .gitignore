@@ -1,0 +1,13 @@
+# Dependencies and local output — never committed.
+node_modules/
+out/
+.tmp-*/
+.tmp-gate-out
+.tmp-det-a
+.tmp-det-b
+
+# Secrets — never committed.
+.env
+.env.*
+*.pem
+*.key

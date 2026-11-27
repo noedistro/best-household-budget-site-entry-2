@@ -1,0 +1,162 @@
+/* The Hearth Ledger — the look. Warm cream paper, deep green ink, terracotta
+   for the mission. One stylesheet, system fonts only, nothing over the
+   network. The layout is a single column that widens into grids on a
+   desktop, and nothing is wider than the phone it is read on. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #f7f2e8;
+  color: #2b2620;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+a { color: #2e7d5b; }
+a:hover { color: #b03a3a; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.4rem; }
+h2 { font-size: 1.25rem; margin: 1.6rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 0 0 0.3rem; }
+p { margin: 0 0 0.7rem; }
+.lead { font-size: 1.05rem; color: #4a4238; }
+.muted { color: #6b6257; font-size: 0.92rem; }
+.big { font-size: 1.9rem; font-weight: 700; margin: 0.2rem 0; }
+.big-line { font-size: 1.25rem; }
+
+/* header and nav */
+.site-header {
+  background: #234d3a;
+  color: #f4ead8;
+  padding: 1.1rem 1rem 0.9rem;
+}
+.site-header .site-title { font-size: 1.6rem; font-weight: 800; margin: 0; letter-spacing: 0.01em; }
+.site-header .site-sub { margin: 0.1rem 0 0.8rem; color: #cfd8c8; font-size: 0.95rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+.site-header nav a {
+  color: #f4ead8;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.25rem 0.1rem;
+  border-bottom: 2px solid transparent;
+}
+.site-header nav a:hover { border-bottom-color: #d9a441; color: #ffffff; }
+
+/* page */
+#app { max-width: 1080px; margin: 0 auto; padding: 1.2rem 1rem 2rem; }
+.site-footer {
+  max-width: 1080px; margin: 0 auto; padding: 0 1rem 1.6rem;
+  color: #6b6257; font-size: 0.9rem;
+  border-top: 1px solid #ddd2bd;
+}
+section { margin-bottom: 1.4rem; }
+
+/* cards and grids */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
+.card {
+  background: #fffdf7;
+  border: 1px solid #ddd2bd;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+.card h2 { margin: 0 0 0.2rem; font-size: 0.95rem; color: #6b6257; text-transform: uppercase; letter-spacing: 0.04em; }
+.mission {
+  background: #fffdf7;
+  border: 1px solid #ddd2bd;
+  border-left: 6px solid #b03a3a;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+.goal-grid, .budget-grid, .bill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+}
+.goal-mini, .goal-card, .budget-row, .bill-row {
+  background: #fffdf7;
+  border: 1px solid #ddd2bd;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+.goal-mini h3 { margin-bottom: 0.2rem; }
+.budget-row.over { border-left: 6px solid #b03a3a; }
+.budget-row.ok { border-left: 6px solid #2e7d5b; }
+.bill-row.overdue { border-left: 6px solid #b03a3a; }
+.bill-row.paid { border-left: 6px solid #2e7d5b; }
+.bill-row.due { border-left: 6px solid #d9a441; }
+.bill-status { font-weight: 700; }
+.attention { padding-left: 1.2rem; }
+.attention li { margin-bottom: 0.5rem; }
+
+/* charts */
+.chart-wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.chart-wrap svg.donut { width: 220px; height: 220px; flex: none; }
+.legend { list-style: none; margin: 0; padding: 0; }
+.legend li { margin-bottom: 0.25rem; }
+.swatch { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; margin-right: 0.4em; }
+svg.bars, svg.trend-line, svg.payoff-curve { width: 100%; max-width: 720px; height: auto; display: block; background: #fffdf7; border: 1px solid #ddd2bd; border-radius: 10px; }
+.donut-centre { font-size: 20px; font-weight: 800; fill: #2b2620; }
+.donut-sub { font-size: 12px; fill: #6b6257; }
+.bar-value, .line-value { font-size: 12px; font-weight: 700; fill: #2b2620; }
+.bar-label, .axis-label { font-size: 11px; fill: #6b6257; }
+
+/* progress */
+.progress { height: 10px; background: #e8dfca; border-radius: 6px; overflow: hidden; margin: 0.4rem 0; }
+.progress-fill { height: 100%; background: #2e7d5b; border-radius: 6px; }
+
+/* tables */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: #fffdf7; }
+th, td { padding: 0.45rem 0.6rem; border-bottom: 1px solid #e8dfca; text-align: left; vertical-align: top; }
+th { background: #efe7d3; font-size: 0.92rem; }
+td.amount, th.amount { text-align: right; font-variant-numeric: tabular-nums; }
+tfoot td { font-weight: 700; background: #efe7d3; }
+
+/* forms */
+.filters { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; margin-bottom: 0.9rem; }
+.filters label, .add-form label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.92rem; font-weight: 600; }
+.add-form { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; }
+input, select {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #b9ab8d;
+  border-radius: 6px;
+  background: #fffdf7;
+  color: #2b2620;
+  max-width: 100%;
+}
+input[type="number"] { width: 7rem; }
+input[type="date"] { width: 10rem; }
+input[type="search"], input[type="text"] { min-width: 11rem; }
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border: 1px solid #234d3a;
+  border-radius: 6px;
+  background: #2e7d5b;
+  color: #ffffff;
+  cursor: pointer;
+}
+button:hover { background: #234d3a; }
+label { font-weight: 600; }
+label input, label select { font-weight: 400; margin-top: 0.2rem; }
+#print-btn { margin-top: 0.6rem; }
+
+/* phone */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  h1 { font-size: 1.55rem; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .goal-grid, .budget-grid, .bill-grid { grid-template-columns: 1fr; }
+  .site-header nav a { padding: 0.3rem 0.2rem; }
+  .chart-wrap svg.donut { width: 180px; height: 180px; }
+  input[type="search"], input[type="text"] { min-width: 0; width: 100%; }
+  .filters label, .add-form label { width: 100%; }
+  .filters label select, .add-form label select { width: 100%; }
+}
+
+@media print {
+  .site-header nav, #print-btn { display: none; }
+  body { background: #ffffff; }
+  .card, .mission, .goal-card, .budget-row, .bill-row { break-inside: avoid; }
+}
